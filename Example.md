@@ -1,11 +1,12 @@
 # SQLlogictest results for AlaSQL 0.1.10
 
-_2015-06-29T07:37:19.333Z_
+_2015-06-29T07:45:39.997Z_
 
-Results from 622 test files:
+This is a subset of the total 622 tests.
+Results from 125 test files:
 
 ---- ---- ---- ---- ---- ---- ----
-### 1/622 `test/evidence/in1.test`
+### 1/125 `test/evidence/in1.test`
 
 _Mimic mssql_
 
@@ -16,12 +17,6 @@ _Mimic mysql_
 SELECT 1 IN (SELECT * FROM t1)
 
 context is not defined
-```
-
-```sql
-SELECT 1 NOT IN (SELECT * FROM t1)
-
-Query was expected to return results (but did not): undefined
 ```
 
 ```sql
@@ -51,16 +46,10 @@ INSERT INTO t7 VALUES('b')
 Cannot read property 'columns' of undefined
 ```
 
-```sql
-SELECT 1 IN (2,3,4,null)
-
-Expected: [null] but got ["0"]
-```
-
 #### ☓ Ran 128 tests as mysql
 
-* 97 failed
-* 24% was OK
+* 54 failed
+* 57% was OK
 
 _Mimic oracle_
 
@@ -84,12 +73,6 @@ context is not defined
 ```
 
 ```sql
-SELECT 1 NOT IN (SELECT * FROM t1)
-
-Query was expected to return results (but did not): undefined
-```
-
-```sql
 INSERT INTO t5 SELECT * FROM t4
 
 Cannot insert record, because it already exists in primary key index
@@ -107,28 +90,16 @@ SELECT 4 IN t4n
 Cannot read property 't4n' of undefined
 ```
 
-```sql
-SELECT 1 IN (2,3,4,null)
-
-Expected: [null] but got ["0"]
-```
-
 #### ☓ Ran 214 tests as sqlite
 
-* 166 failed
-* 22% was OK
+* 115 failed
+* 46% was OK
 
 _Mimic unidentified DB_
 ```sql
 SELECT 1 IN (SELECT * FROM t1)
 
 context is not defined
-```
-
-```sql
-SELECT 1 NOT IN (SELECT * FROM t1)
-
-Query was expected to return results (but did not): undefined
 ```
 
 ```sql
@@ -143,29 +114,17 @@ INSERT INTO t4n SELECT * FROM t4
 Cannot insert record, because it already exists in unique index
 ```
 
-```sql
-SELECT 1 IN (2,3,4,null)
-
-Expected: [null] but got ["0"]
-```
-
 #### ☓ Ran 132 tests as unidentified DB
 
-* 94 failed
-* 28% was OK
+* 43 failed
+* 67% was OK
 
-Time: 1037ms
+Time: 1034ms
 
 ---- ---- ---- ---- ---- ---- ----
-### 2/622 `test/evidence/in2.test`
+### 2/125 `test/evidence/in2.test`
 
 _Mimic mssql_
-```sql
-SELECT 1 FROM t1 WHERE 1 IN (2)
-
-Query was expected to return results (but did not): []
-```
-
 ```sql
 SELECT 1 FROM t1 WHERE 1 IN (SELECT 1)
 
@@ -174,16 +133,10 @@ context is not defined
 
 #### ☓ Ran 45 tests as mssql
 
-* 19 failed
-* 57% was OK
+* 1 failed
+* 97% was OK
 
 _Mimic mysql_
-```sql
-SELECT 1 FROM t1 WHERE 1 IN (2)
-
-Query was expected to return results (but did not): []
-```
-
 ```sql
 SELECT 1 FROM t1 WHERE 1 IN (SELECT 1)
 
@@ -192,16 +145,10 @@ context is not defined
 
 #### ☓ Ran 45 tests as mysql
 
-* 19 failed
-* 57% was OK
+* 1 failed
+* 97% was OK
 
 _Mimic oracle_
-```sql
-SELECT 1 FROM t1 WHERE 1 IN (2)
-
-Query was expected to return results (but did not): []
-```
-
 ```sql
 SELECT 1 FROM t1 WHERE 1 IN (SELECT 1)
 
@@ -210,16 +157,10 @@ context is not defined
 
 #### ☓ Ran 45 tests as oracle
 
-* 19 failed
-* 57% was OK
+* 1 failed
+* 97% was OK
 
 _Mimic postgresql_
-```sql
-SELECT 1 FROM t1 WHERE 1 IN (2)
-
-Query was expected to return results (but did not): []
-```
-
 ```sql
 SELECT 1 FROM t1 WHERE 1 IN (SELECT 1)
 
@@ -228,16 +169,10 @@ context is not defined
 
 #### ☓ Ran 45 tests as postgresql
 
-* 19 failed
-* 57% was OK
+* 1 failed
+* 97% was OK
 
 _Mimic sqlite_
-```sql
-SELECT 1 FROM t1 WHERE 1 IN (2)
-
-Query was expected to return results (but did not): []
-```
-
 ```sql
 SELECT 1 FROM t1 WHERE 1 IN (SELECT 1)
 
@@ -246,16 +181,10 @@ context is not defined
 
 #### ☓ Ran 53 tests as sqlite
 
-* 23 failed
-* 56% was OK
+* 1 failed
+* 98% was OK
 
 _Mimic unidentified DB_
-```sql
-SELECT 1 FROM t1 WHERE 1 IN (2)
-
-Query was expected to return results (but did not): []
-```
-
 ```sql
 SELECT 1 FROM t1 WHERE 1 IN (SELECT 1)
 
@@ -264,13 +193,13 @@ context is not defined
 
 #### ☓ Ran 53 tests as unidentified DB
 
-* 23 failed
-* 56% was OK
+* 1 failed
+* 98% was OK
 
-Time: 263ms
+Time: 267ms
 
 ---- ---- ---- ---- ---- ---- ----
-### 3/622 `test/evidence/slt_lang_aggfunc.test`
+### 3/125 `test/evidence/slt_lang_aggfunc.test`
 
 _Mimic mssql_
 `setThreshold not implemented`
@@ -345,12 +274,6 @@ string is not a function
 ```
 
 ```sql
-SELECT avg(DISTINCT x) FROM t1
-
-Expected: ["0"] but got ["0.5"]
-```
-
-```sql
 SELECT total(DISTINCT x) FROM t1
 
 Unexpected token ,
@@ -363,30 +286,6 @@ Parse error on line 1:
 ...DISTINCT x) FROM t1 NOT INDEXED
 -----------------------^
 Expecting 'LITERAL', 'BRALITERAL', 'EOF', 'WITH', 'COMMA', 'AS', 'LPAR', 'RPAR', 'PIVOT', 'UNPIVOT', 'ORDER', 'WHERE', 'DOT', 'UNION', 'INTERSECT', 'EXCEPT', 'FROM', 'CROSS', 'OUTER', 'NATURAL', 'JOIN', 'INNER', 'LEFT', 'RIGHT', 'FULL', 'SEMI', 'ANTI', 'ON', 'USING', 'GROUP', 'LIMIT', 'END', 'ELSE', 'SEMICOLON', 'GO', got 'NOT'
-```
-
-```sql
-SELECT avg(y) FROM t1
-
-Expected: ["0"] but got ["undefined"]
-```
-
-```sql
-SELECT sum(y) FROM t1
-
-Expected: ["0"] but got ["truefalseNULLtruetrue"]
-```
-
-```sql
-SELECT sum(DISTINCT y) FROM t1
-
-Expected: ["0"] but got ["truefalseNULL"]
-```
-
-```sql
-SELECT avg(x) FROM t1 WHERE y='null'
-
-Expected: [null] but got ["undefined"]
 ```
 
 ```sql
@@ -405,12 +304,6 @@ Expecting 'IN', got 'NULL'
 ```
 
 ```sql
-SELECT sum(x) FROM t1 WHERE y='null'
-
-Expected: [null] but got ["0"]
-```
-
-```sql
 INSERT INTO t1 VALUES(1<<63,'true');
 
 Parse error on line 1:
@@ -421,8 +314,8 @@ Expecting 'LITERAL', 'BRALITERAL', 'LPAR', 'NUMBER', 'STRING', 'SHARP', 'DOLLAR'
 
 #### ☓ Ran 80 tests as sqlite
 
-* 51 failed
-* 36% was OK
+* 27 failed
+* 66% was OK
 
 _Mimic unidentified DB_
 `setThreshold not implemented`
@@ -440,10 +333,10 @@ string is not a function
 * 1 failed
 * 80% was OK
 
-Time: 101ms
+Time: 608ms
 
 ---- ---- ---- ---- ---- ---- ----
-### 4/622 `test/evidence/slt_lang_createtrigger.test`
+### 4/125 `test/evidence/slt_lang_createtrigger.test`
 
 _Mimic mssql_
 `setThreshold not implemented`
@@ -565,10 +458,10 @@ Expecting 'DATABASE', got 'LITERAL'
 * 21 failed
 * 19% was OK
 
-Time: 50ms
+Time: 52ms
 
 ---- ---- ---- ---- ---- ---- ----
-### 5/622 `test/evidence/slt_lang_createview.test`
+### 5/125 `test/evidence/slt_lang_createview.test`
 
 _Mimic mssql_
 `setThreshold not implemented`
@@ -579,12 +472,6 @@ string is not a function
 ```
 
 ```sql
-SELECT x FROM view1
-
-Expected: ["1"] but got ["undefined"]
-```
-
-```sql
 INSERT INTO view1 VALUES(2,'unknown')
 
 No exception thrown
@@ -592,8 +479,8 @@ No exception thrown
 
 #### ☓ Ran 15 tests as mssql
 
-* 3 failed
-* 80% was OK
+* 2 failed
+* 86% was OK
 
 _Mimic mysql_
 `setThreshold not implemented`
@@ -604,12 +491,6 @@ string is not a function
 ```
 
 ```sql
-SELECT x FROM view1
-
-Expected: ["1"] but got ["undefined"]
-```
-
-```sql
 DELETE FROM view1 WHERE x>0
 
 No exception thrown
@@ -617,8 +498,8 @@ No exception thrown
 
 #### ☓ Ran 15 tests as mysql
 
-* 5 failed
-* 66% was OK
+* 4 failed
+* 73% was OK
 
 _Mimic oracle_
 `setThreshold not implemented`
@@ -629,12 +510,6 @@ string is not a function
 ```
 
 ```sql
-SELECT x FROM view1
-
-Expected: ["1"] but got ["undefined"]
-```
-
-```sql
 DELETE FROM view1 WHERE x>0
 
 No exception thrown
@@ -642,8 +517,8 @@ No exception thrown
 
 #### ☓ Ran 15 tests as oracle
 
-* 5 failed
-* 66% was OK
+* 4 failed
+* 73% was OK
 
 _Mimic postgresql_
 `setThreshold not implemented`
@@ -654,12 +529,6 @@ string is not a function
 ```
 
 ```sql
-SELECT x FROM view1
-
-Expected: ["1"] but got ["undefined"]
-```
-
-```sql
 DELETE FROM view1 WHERE x>0
 
 No exception thrown
@@ -667,8 +536,8 @@ No exception thrown
 
 #### ☓ Ran 15 tests as postgresql
 
-* 5 failed
-* 66% was OK
+* 4 failed
+* 73% was OK
 
 _Mimic sqlite_
 `setThreshold not implemented`
@@ -679,12 +548,6 @@ string is not a function
 ```
 
 ```sql
-SELECT x FROM view1
-
-Expected: ["1"] but got ["undefined"]
-```
-
-```sql
 DELETE FROM view1 WHERE x>0
 
 No exception thrown
@@ -692,8 +555,8 @@ No exception thrown
 
 #### ☓ Ran 23 tests as sqlite
 
-* 8 failed
-* 65% was OK
+* 7 failed
+* 69% was OK
 
 _Mimic unidentified DB_
 `setThreshold not implemented`
@@ -704,12 +567,6 @@ string is not a function
 ```
 
 ```sql
-SELECT x FROM view1
-
-Expected: ["1"] but got ["undefined"]
-```
-
-```sql
 DELETE FROM view1 WHERE x>0
 
 No exception thrown
@@ -717,13 +574,13 @@ No exception thrown
 
 #### ☓ Ran 15 tests as unidentified DB
 
-* 5 failed
-* 66% was OK
+* 4 failed
+* 73% was OK
 
-Time: 577ms
+Time: 70ms
 
 ---- ---- ---- ---- ---- ---- ----
-### 6/622 `test/evidence/slt_lang_dropindex.test`
+### 6/125 `test/evidence/slt_lang_dropindex.test`
 
 _Mimic mssql_
 `setThreshold not implemented`
@@ -839,10 +696,10 @@ No exception thrown
 * 3 failed
 * 62% was OK
 
-Time: 31ms
+Time: 33ms
 
 ---- ---- ---- ---- ---- ---- ----
-### 7/622 `test/evidence/slt_lang_droptable.test`
+### 7/125 `test/evidence/slt_lang_droptable.test`
 
 _Mimic mssql_
 `setThreshold not implemented`
@@ -958,10 +815,10 @@ No exception thrown
 * 2 failed
 * 83% was OK
 
-Time: 55ms
+Time: 56ms
 
 ---- ---- ---- ---- ---- ---- ----
-### 8/622 `test/evidence/slt_lang_droptrigger.test`
+### 8/125 `test/evidence/slt_lang_droptrigger.test`
 
 _Mimic mssql_
 `setThreshold not implemented`
@@ -1083,10 +940,10 @@ Expecting 'DATABASE', got 'LITERAL'
 * 4 failed
 * 66% was OK
 
-Time: 33ms
+Time: 34ms
 
 ---- ---- ---- ---- ---- ---- ----
-### 9/622 `test/evidence/slt_lang_dropview.test`
+### 9/125 `test/evidence/slt_lang_dropview.test`
 
 _Mimic mssql_
 `setThreshold not implemented`
@@ -1096,16 +953,10 @@ CREATE INDEX t1i1 ON t1(x)
 string is not a function
 ```
 
-```sql
-SELECT x FROM view2
-
-Expected: ["0"] but got ["undefined"]
-```
-
 #### ☓ Ran 13 tests as mssql
 
-* 2 failed
-* 84% was OK
+* 1 failed
+* 92% was OK
 
 _Mimic mysql_
 `setThreshold not implemented`
@@ -1115,16 +966,10 @@ CREATE INDEX t1i1 ON t1(x)
 string is not a function
 ```
 
-```sql
-SELECT x FROM view2
-
-Expected: ["0"] but got ["undefined"]
-```
-
 #### ☓ Ran 13 tests as mysql
 
-* 2 failed
-* 84% was OK
+* 1 failed
+* 92% was OK
 
 _Mimic oracle_
 `setThreshold not implemented`
@@ -1134,16 +979,10 @@ CREATE INDEX t1i1 ON t1(x)
 string is not a function
 ```
 
-```sql
-SELECT x FROM view2
-
-Expected: ["0"] but got ["undefined"]
-```
-
 #### ☓ Ran 13 tests as oracle
 
-* 2 failed
-* 84% was OK
+* 1 failed
+* 92% was OK
 
 _Mimic postgresql_
 `setThreshold not implemented`
@@ -1153,16 +992,10 @@ CREATE INDEX t1i1 ON t1(x)
 string is not a function
 ```
 
-```sql
-SELECT x FROM view2
-
-Expected: ["0"] but got ["undefined"]
-```
-
 #### ☓ Ran 13 tests as postgresql
 
-* 2 failed
-* 84% was OK
+* 1 failed
+* 92% was OK
 
 _Mimic sqlite_
 `setThreshold not implemented`
@@ -1172,16 +1005,10 @@ CREATE INDEX t1i1 ON t1(x)
 string is not a function
 ```
 
-```sql
-SELECT x FROM view2
-
-Expected: ["0"] but got ["undefined"]
-```
-
 #### ☓ Ran 13 tests as sqlite
 
-* 2 failed
-* 84% was OK
+* 1 failed
+* 92% was OK
 
 _Mimic unidentified DB_
 `setThreshold not implemented`
@@ -1191,21 +1018,15 @@ CREATE INDEX t1i1 ON t1(x)
 string is not a function
 ```
 
-```sql
-SELECT x FROM view2
-
-Expected: ["0"] but got ["undefined"]
-```
-
 #### ☓ Ran 13 tests as unidentified DB
 
-* 2 failed
-* 84% was OK
+* 1 failed
+* 92% was OK
 
-Time: 58ms
+Time: 57ms
 
 ---- ---- ---- ---- ---- ---- ----
-### 10/622 `test/evidence/slt_lang_reindex.test`
+### 10/125 `test/evidence/slt_lang_reindex.test`
 
 _Mimic mssql_
 `setThreshold not implemented`
@@ -1315,10 +1136,10 @@ Expecting 'EOF', 'COMMA', 'LPAR', 'RPAR', 'END', 'ELSE', 'COLONDASH', 'SEMICOLON
 * 2 failed
 * 71% was OK
 
-Time: 28ms
+Time: 537ms
 
 ---- ---- ---- ---- ---- ---- ----
-### 11/622 `test/evidence/slt_lang_replace.test`
+### 11/125 `test/evidence/slt_lang_replace.test`
 
 _Mimic mssql_
 
@@ -1326,12 +1147,6 @@ _Mimic mssql_
 
 _Mimic mysql_
 `setThreshold not implemented`
-```sql
-SELECT x, y FROM t1 WHERE x=2
-
-Query was expected to return results (but did not): []
-```
-
 ```sql
 REPLACE INTO t1 VALUES(2, 'replace')
 
@@ -1341,16 +1156,10 @@ REPLACE INTO t1 VALUES(2, 'r
 Expecting 'EOF', 'COMMA', 'LPAR', 'RPAR', 'END', 'ELSE', 'COLONDASH', 'SEMICOLON', 'GO', got 'INTO'
 ```
 
-```sql
-SELECT x, y FROM t1 WHERE x=2
-
-Expected: ["2","replace"] but got ["2","insert"]
-```
-
 #### ☓ Ran 10 tests as mysql
 
-* 5 failed
-* 50% was OK
+* 2 failed
+* 80% was OK
 
 _Mimic oracle_
 
@@ -1363,12 +1172,6 @@ _Mimic postgresql_
 _Mimic sqlite_
 `setThreshold not implemented`
 ```sql
-SELECT x, y FROM t1 WHERE x=2
-
-Query was expected to return results (but did not): []
-```
-
-```sql
 INSERT OR REPLACE INTO t1 VALUES(2, 'insert or replace')
 
 Parse error on line 1:
@@ -1378,39 +1181,21 @@ Expecting 'LITERAL', 'BRALITERAL', 'INTO', got 'OR'
 ```
 
 ```sql
-SELECT x, y FROM t1 WHERE x=2
-
-Expected: ["2","insert or replace"] but got ["2","insert"]
-```
-
-```sql
 REPLACE INTO t1 VALUES(2, 'replace')
 
 Parse error on line 1:
 REPLACE INTO t1 VALUES(2, 'r
 --------^
 Expecting 'EOF', 'COMMA', 'LPAR', 'RPAR', 'END', 'ELSE', 'COLONDASH', 'SEMICOLON', 'GO', got 'INTO'
-```
-
-```sql
-SELECT x, y FROM t1 WHERE x=2
-
-Expected: ["2","replace"] but got ["2","insert"]
 ```
 
 #### ☓ Ran 14 tests as sqlite
 
-* 9 failed
-* 35% was OK
+* 4 failed
+* 71% was OK
 
 _Mimic unidentified DB_
 `setThreshold not implemented`
-```sql
-SELECT x, y FROM t1 WHERE x=2
-
-Query was expected to return results (but did not): []
-```
-
 ```sql
 INSERT OR REPLACE INTO t1 VALUES(2, 'insert or replace')
 
@@ -1418,12 +1203,6 @@ Parse error on line 1:
 INSERT OR REPLACE INTO t1 V
 -------^
 Expecting 'LITERAL', 'BRALITERAL', 'INTO', got 'OR'
-```
-
-```sql
-SELECT x, y FROM t1 WHERE x=2
-
-Expected: ["2","insert or replace"] but got ["2","insert"]
 ```
 
 ```sql
@@ -1435,21 +1214,15 @@ REPLACE INTO t1 VALUES(2, 'r
 Expecting 'EOF', 'COMMA', 'LPAR', 'RPAR', 'END', 'ELSE', 'COLONDASH', 'SEMICOLON', 'GO', got 'INTO'
 ```
 
-```sql
-SELECT x, y FROM t1 WHERE x=2
-
-Expected: ["2","replace"] but got ["2","insert"]
-```
-
 #### ☓ Ran 14 tests as unidentified DB
 
-* 9 failed
-* 35% was OK
+* 4 failed
+* 71% was OK
 
-Time: 33ms
+Time: 32ms
 
 ---- ---- ---- ---- ---- ---- ----
-### 12/622 `test/evidence/slt_lang_update.test`
+### 12/125 `test/evidence/slt_lang_update.test`
 
 _Mimic mssql_
 `setThreshold not implemented`
@@ -1565,10 +1338,10 @@ No exception thrown
 * 3 failed
 * 88% was OK
 
-Time: 634ms
+Time: 128ms
 
 ---- ---- ---- ---- ---- ---- ----
-### 13/622 `test/index/between/1/slt_good_0.test`
+### 13/125 `test/index/between/1/slt_good_0.test`
 
 _Mimic mssql_
 `setThreshold not implemented`
@@ -1576,37 +1349,6 @@ _Mimic mssql_
 INSERT INTO tab1 SELECT * FROM tab0
 
 Wrong NULL value in NOT NULL column pk
-```
-
-```sql
-SELECT pk FROM tab0 WHERE col3 < 6 OR col3 < 1 AND col3 BETWEEN 2 AND 7
-
-Query was expected to return results (but did not): []
-```
-
-```sql
-SELECT pk FROM tab0 WHERE (col4 IN (5.85,5.95,6.30,0.0,1.27) AND (col4 IN (9.41,4.56,2.55,0.83,3.95,6.92) AND (col1 = 6.24)) OR col0 IN (SELECT col3 FROM tab0 WHERE (((((col0 IN (8,1) AND col0 IS NULL AND col1 < 9.21) AND col4 > 8.64 AND (col3 >= 9) OR col0 < 5)))))) AND (col1 < 7.95 OR col0 < 0) AND col3 >= 9 AND col0 < 2 OR col4 BETWEEN 1.13 AND 0.71 AND (col3 > 9) AND (col0 < 3)
-
-context is not defined
-```
-
-#### ☓ Ran 10022 tests as mssql
-
-* 9184 failed
-* 8% was OK
-
-_Mimic mysql_
-`setThreshold not implemented`
-```sql
-INSERT INTO tab1 SELECT * FROM tab0
-
-Wrong NULL value in NOT NULL column pk
-```
-
-```sql
-SELECT pk FROM tab0 WHERE col3 < 6 OR col3 < 1 AND col3 BETWEEN 2 AND 7
-
-Query was expected to return results (but did not): []
 ```
 
 ```sql

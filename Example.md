@@ -1,6 +1,6 @@
 # SQLlogictest results for AlaSQL 0.1.10
 
-_2015-06-29T05:56:17.794Z_
+_2015-06-29T07:37:19.333Z_
 
 Results from 622 test files:
 
@@ -154,7 +154,7 @@ Expected: [null] but got ["0"]
 * 94 failed
 * 28% was OK
 
-Time: 871ms
+Time: 1037ms
 
 ---- ---- ---- ---- ---- ---- ----
 ### 2/622 `test/evidence/in2.test`
@@ -167,12 +167,6 @@ Query was expected to return results (but did not): []
 ```
 
 ```sql
-SELECT 1 FROM t1 WHERE 1 NOT IN (2)
-
-Expected: ["1","1","1"] but got [1,1,1]
-```
-
-```sql
 SELECT 1 FROM t1 WHERE 1 IN (SELECT 1)
 
 context is not defined
@@ -180,20 +174,14 @@ context is not defined
 
 #### ☓ Ran 45 tests as mssql
 
-* 28 failed
-* 37% was OK
+* 19 failed
+* 57% was OK
 
 _Mimic mysql_
 ```sql
 SELECT 1 FROM t1 WHERE 1 IN (2)
 
 Query was expected to return results (but did not): []
-```
-
-```sql
-SELECT 1 FROM t1 WHERE 1 NOT IN (2)
-
-Expected: ["1","1","1"] but got [1,1,1]
 ```
 
 ```sql
@@ -204,20 +192,14 @@ context is not defined
 
 #### ☓ Ran 45 tests as mysql
 
-* 28 failed
-* 37% was OK
+* 19 failed
+* 57% was OK
 
 _Mimic oracle_
 ```sql
 SELECT 1 FROM t1 WHERE 1 IN (2)
 
 Query was expected to return results (but did not): []
-```
-
-```sql
-SELECT 1 FROM t1 WHERE 1 NOT IN (2)
-
-Expected: ["1","1","1"] but got [1,1,1]
 ```
 
 ```sql
@@ -228,20 +210,14 @@ context is not defined
 
 #### ☓ Ran 45 tests as oracle
 
-* 28 failed
-* 37% was OK
+* 19 failed
+* 57% was OK
 
 _Mimic postgresql_
 ```sql
 SELECT 1 FROM t1 WHERE 1 IN (2)
 
 Query was expected to return results (but did not): []
-```
-
-```sql
-SELECT 1 FROM t1 WHERE 1 NOT IN (2)
-
-Expected: ["1","1","1"] but got [1,1,1]
 ```
 
 ```sql
@@ -252,20 +228,14 @@ context is not defined
 
 #### ☓ Ran 45 tests as postgresql
 
-* 28 failed
-* 37% was OK
+* 19 failed
+* 57% was OK
 
 _Mimic sqlite_
 ```sql
 SELECT 1 FROM t1 WHERE 1 IN (2)
 
 Query was expected to return results (but did not): []
-```
-
-```sql
-SELECT 1 FROM t1 WHERE 1 NOT IN (2)
-
-Expected: ["1","1","1"] but got [1,1,1]
 ```
 
 ```sql
@@ -276,20 +246,14 @@ context is not defined
 
 #### ☓ Ran 53 tests as sqlite
 
-* 36 failed
-* 32% was OK
+* 23 failed
+* 56% was OK
 
 _Mimic unidentified DB_
 ```sql
 SELECT 1 FROM t1 WHERE 1 IN (2)
 
 Query was expected to return results (but did not): []
-```
-
-```sql
-SELECT 1 FROM t1 WHERE 1 NOT IN (2)
-
-Expected: ["1","1","1"] but got [1,1,1]
 ```
 
 ```sql
@@ -300,10 +264,10 @@ context is not defined
 
 #### ☓ Ran 53 tests as unidentified DB
 
-* 36 failed
-* 32% was OK
+* 23 failed
+* 56% was OK
 
-Time: 386ms
+Time: 263ms
 
 ---- ---- ---- ---- ---- ---- ----
 ### 3/622 `test/evidence/slt_lang_aggfunc.test`
@@ -381,9 +345,9 @@ string is not a function
 ```
 
 ```sql
-SELECT count(DISTINCT x) FROM t1
+SELECT avg(DISTINCT x) FROM t1
 
-Expected: ["2"] but got [2]
+Expected: ["0"] but got ["0.5"]
 ```
 
 ```sql
@@ -404,7 +368,7 @@ Expecting 'LITERAL', 'BRALITERAL', 'EOF', 'WITH', 'COMMA', 'AS', 'LPAR', 'RPAR',
 ```sql
 SELECT avg(y) FROM t1
 
-Expected: ["0"] but got [null]
+Expected: ["0"] but got ["undefined"]
 ```
 
 ```sql
@@ -422,7 +386,7 @@ Expected: ["0"] but got ["truefalseNULL"]
 ```sql
 SELECT avg(x) FROM t1 WHERE y='null'
 
-Expected: [null] but got [null]
+Expected: [null] but got ["undefined"]
 ```
 
 ```sql
@@ -443,7 +407,7 @@ Expecting 'IN', got 'NULL'
 ```sql
 SELECT sum(x) FROM t1 WHERE y='null'
 
-Expected: [null] but got [0]
+Expected: [null] but got ["0"]
 ```
 
 ```sql
@@ -457,8 +421,8 @@ Expecting 'LITERAL', 'BRALITERAL', 'LPAR', 'NUMBER', 'STRING', 'SHARP', 'DOLLAR'
 
 #### ☓ Ran 80 tests as sqlite
 
-* 69 failed
-* 13% was OK
+* 51 failed
+* 36% was OK
 
 _Mimic unidentified DB_
 `setThreshold not implemented`
@@ -476,7 +440,7 @@ string is not a function
 * 1 failed
 * 80% was OK
 
-Time: 202ms
+Time: 101ms
 
 ---- ---- ---- ---- ---- ---- ----
 ### 4/622 `test/evidence/slt_lang_createtrigger.test`
@@ -574,15 +538,6 @@ CREATE TRIGGER t1r1 UPDATE ON t1 BE
 Expecting 'DATABASE', got 'LITERAL'
 ```
 
-```sql
-CREATE TRIGGER t1r8 BEFORE DELETE ON t1 BEGIN SELECT 1; END;
-
-Parse error on line 1:
-CREATE TRIGGER t1r8 BEFORE DELETE O
----------------^
-Expecting 'DATABASE', got 'LITERAL'
-```
-
 #### ☓ Ran 26 tests as sqlite
 
 * 21 failed
@@ -610,7 +565,7 @@ Expecting 'DATABASE', got 'LITERAL'
 * 21 failed
 * 19% was OK
 
-Time: 74ms
+Time: 50ms
 
 ---- ---- ---- ---- ---- ---- ----
 ### 5/622 `test/evidence/slt_lang_createview.test`
@@ -624,15 +579,9 @@ string is not a function
 ```
 
 ```sql
-SELECT x FROM t1 WHERE x>0
-
-Expected: ["1"] but got [1]
-```
-
-```sql
 SELECT x FROM view1
 
-Expected: ["1"] but got [null]
+Expected: ["1"] but got ["undefined"]
 ```
 
 ```sql
@@ -643,8 +592,8 @@ No exception thrown
 
 #### ☓ Ran 15 tests as mssql
 
-* 4 failed
-* 73% was OK
+* 3 failed
+* 80% was OK
 
 _Mimic mysql_
 `setThreshold not implemented`
@@ -655,15 +604,9 @@ string is not a function
 ```
 
 ```sql
-SELECT x FROM t1 WHERE x>0
-
-Expected: ["1"] but got [1]
-```
-
-```sql
 SELECT x FROM view1
 
-Expected: ["1"] but got [null]
+Expected: ["1"] but got ["undefined"]
 ```
 
 ```sql
@@ -674,8 +617,8 @@ No exception thrown
 
 #### ☓ Ran 15 tests as mysql
 
-* 6 failed
-* 60% was OK
+* 5 failed
+* 66% was OK
 
 _Mimic oracle_
 `setThreshold not implemented`
@@ -686,15 +629,9 @@ string is not a function
 ```
 
 ```sql
-SELECT x FROM t1 WHERE x>0
-
-Expected: ["1"] but got [1]
-```
-
-```sql
 SELECT x FROM view1
 
-Expected: ["1"] but got [null]
+Expected: ["1"] but got ["undefined"]
 ```
 
 ```sql
@@ -705,8 +642,8 @@ No exception thrown
 
 #### ☓ Ran 15 tests as oracle
 
-* 6 failed
-* 60% was OK
+* 5 failed
+* 66% was OK
 
 _Mimic postgresql_
 `setThreshold not implemented`
@@ -717,15 +654,9 @@ string is not a function
 ```
 
 ```sql
-SELECT x FROM t1 WHERE x>0
-
-Expected: ["1"] but got [1]
-```
-
-```sql
 SELECT x FROM view1
 
-Expected: ["1"] but got [null]
+Expected: ["1"] but got ["undefined"]
 ```
 
 ```sql
@@ -736,8 +667,8 @@ No exception thrown
 
 #### ☓ Ran 15 tests as postgresql
 
-* 6 failed
-* 60% was OK
+* 5 failed
+* 66% was OK
 
 _Mimic sqlite_
 `setThreshold not implemented`
@@ -748,15 +679,9 @@ string is not a function
 ```
 
 ```sql
-SELECT x FROM t1 WHERE x>0
-
-Expected: ["1"] but got [1]
-```
-
-```sql
 SELECT x FROM view1
 
-Expected: ["1"] but got [null]
+Expected: ["1"] but got ["undefined"]
 ```
 
 ```sql
@@ -767,8 +692,8 @@ No exception thrown
 
 #### ☓ Ran 23 tests as sqlite
 
-* 9 failed
-* 60% was OK
+* 8 failed
+* 65% was OK
 
 _Mimic unidentified DB_
 `setThreshold not implemented`
@@ -779,15 +704,9 @@ string is not a function
 ```
 
 ```sql
-SELECT x FROM t1 WHERE x>0
-
-Expected: ["1"] but got [1]
-```
-
-```sql
 SELECT x FROM view1
 
-Expected: ["1"] but got [null]
+Expected: ["1"] but got ["undefined"]
 ```
 
 ```sql
@@ -798,10 +717,10 @@ No exception thrown
 
 #### ☓ Ran 15 tests as unidentified DB
 
-* 6 failed
-* 60% was OK
+* 5 failed
+* 66% was OK
 
-Time: 120ms
+Time: 577ms
 
 ---- ---- ---- ---- ---- ---- ----
 ### 6/622 `test/evidence/slt_lang_dropindex.test`
@@ -920,7 +839,7 @@ No exception thrown
 * 3 failed
 * 62% was OK
 
-Time: 48ms
+Time: 31ms
 
 ---- ---- ---- ---- ---- ---- ----
 ### 7/622 `test/evidence/slt_lang_droptable.test`
@@ -1039,7 +958,7 @@ No exception thrown
 * 2 failed
 * 83% was OK
 
-Time: 60ms
+Time: 55ms
 
 ---- ---- ---- ---- ---- ---- ----
 ### 8/622 `test/evidence/slt_lang_droptrigger.test`
@@ -1164,7 +1083,7 @@ Expecting 'DATABASE', got 'LITERAL'
 * 4 failed
 * 66% was OK
 
-Time: 47ms
+Time: 33ms
 
 ---- ---- ---- ---- ---- ---- ----
 ### 9/622 `test/evidence/slt_lang_dropview.test`
@@ -1180,19 +1099,13 @@ string is not a function
 ```sql
 SELECT x FROM view2
 
-Expected: ["0"] but got [null]
-```
-
-```sql
-SELECT x FROM t1 WHERE x=0
-
-Expected: ["0"] but got [0]
+Expected: ["0"] but got ["undefined"]
 ```
 
 #### ☓ Ran 13 tests as mssql
 
-* 3 failed
-* 76% was OK
+* 2 failed
+* 84% was OK
 
 _Mimic mysql_
 `setThreshold not implemented`
@@ -1205,19 +1118,13 @@ string is not a function
 ```sql
 SELECT x FROM view2
 
-Expected: ["0"] but got [null]
-```
-
-```sql
-SELECT x FROM t1 WHERE x=0
-
-Expected: ["0"] but got [0]
+Expected: ["0"] but got ["undefined"]
 ```
 
 #### ☓ Ran 13 tests as mysql
 
-* 3 failed
-* 76% was OK
+* 2 failed
+* 84% was OK
 
 _Mimic oracle_
 `setThreshold not implemented`
@@ -1230,19 +1137,13 @@ string is not a function
 ```sql
 SELECT x FROM view2
 
-Expected: ["0"] but got [null]
-```
-
-```sql
-SELECT x FROM t1 WHERE x=0
-
-Expected: ["0"] but got [0]
+Expected: ["0"] but got ["undefined"]
 ```
 
 #### ☓ Ran 13 tests as oracle
 
-* 3 failed
-* 76% was OK
+* 2 failed
+* 84% was OK
 
 _Mimic postgresql_
 `setThreshold not implemented`
@@ -1255,19 +1156,13 @@ string is not a function
 ```sql
 SELECT x FROM view2
 
-Expected: ["0"] but got [null]
-```
-
-```sql
-SELECT x FROM t1 WHERE x=0
-
-Expected: ["0"] but got [0]
+Expected: ["0"] but got ["undefined"]
 ```
 
 #### ☓ Ran 13 tests as postgresql
 
-* 3 failed
-* 76% was OK
+* 2 failed
+* 84% was OK
 
 _Mimic sqlite_
 `setThreshold not implemented`
@@ -1280,19 +1175,13 @@ string is not a function
 ```sql
 SELECT x FROM view2
 
-Expected: ["0"] but got [null]
-```
-
-```sql
-SELECT x FROM t1 WHERE x=0
-
-Expected: ["0"] but got [0]
+Expected: ["0"] but got ["undefined"]
 ```
 
 #### ☓ Ran 13 tests as sqlite
 
-* 3 failed
-* 76% was OK
+* 2 failed
+* 84% was OK
 
 _Mimic unidentified DB_
 `setThreshold not implemented`
@@ -1305,21 +1194,15 @@ string is not a function
 ```sql
 SELECT x FROM view2
 
-Expected: ["0"] but got [null]
-```
-
-```sql
-SELECT x FROM t1 WHERE x=0
-
-Expected: ["0"] but got [0]
+Expected: ["0"] but got ["undefined"]
 ```
 
 #### ☓ Ran 13 tests as unidentified DB
 
-* 3 failed
-* 76% was OK
+* 2 failed
+* 84% was OK
 
-Time: 85ms
+Time: 58ms
 
 ---- ---- ---- ---- ---- ---- ----
 ### 10/622 `test/evidence/slt_lang_reindex.test`
@@ -1432,7 +1315,7 @@ Expecting 'EOF', 'COMMA', 'LPAR', 'RPAR', 'END', 'ELSE', 'COLONDASH', 'SEMICOLON
 * 2 failed
 * 71% was OK
 
-Time: 38ms
+Time: 28ms
 
 ---- ---- ---- ---- ---- ---- ----
 ### 11/622 `test/evidence/slt_lang_replace.test`
@@ -1450,12 +1333,6 @@ Query was expected to return results (but did not): []
 ```
 
 ```sql
-SELECT x, y FROM t1 WHERE x=2
-
-Expected: ["2","insert"] but got [2,"insert"]
-```
-
-```sql
 REPLACE INTO t1 VALUES(2, 'replace')
 
 Parse error on line 1:
@@ -1467,13 +1344,13 @@ Expecting 'EOF', 'COMMA', 'LPAR', 'RPAR', 'END', 'ELSE', 'COLONDASH', 'SEMICOLON
 ```sql
 SELECT x, y FROM t1 WHERE x=2
 
-Expected: ["2","replace"] but got [2,"insert"]
+Expected: ["2","replace"] but got ["2","insert"]
 ```
 
 #### ☓ Ran 10 tests as mysql
 
-* 6 failed
-* 40% was OK
+* 5 failed
+* 50% was OK
 
 _Mimic oracle_
 
@@ -1492,12 +1369,6 @@ Query was expected to return results (but did not): []
 ```
 
 ```sql
-SELECT x, y FROM t1 WHERE x=2
-
-Expected: ["2","insert"] but got [2,"insert"]
-```
-
-```sql
 INSERT OR REPLACE INTO t1 VALUES(2, 'insert or replace')
 
 Parse error on line 1:
@@ -1509,7 +1380,7 @@ Expecting 'LITERAL', 'BRALITERAL', 'INTO', got 'OR'
 ```sql
 SELECT x, y FROM t1 WHERE x=2
 
-Expected: ["2","insert or replace"] but got [2,"insert"]
+Expected: ["2","insert or replace"] but got ["2","insert"]
 ```
 
 ```sql
@@ -1524,13 +1395,13 @@ Expecting 'EOF', 'COMMA', 'LPAR', 'RPAR', 'END', 'ELSE', 'COLONDASH', 'SEMICOLON
 ```sql
 SELECT x, y FROM t1 WHERE x=2
 
-Expected: ["2","replace"] but got [2,"insert"]
+Expected: ["2","replace"] but got ["2","insert"]
 ```
 
 #### ☓ Ran 14 tests as sqlite
 
-* 10 failed
-* 28% was OK
+* 9 failed
+* 35% was OK
 
 _Mimic unidentified DB_
 `setThreshold not implemented`
@@ -1541,12 +1412,6 @@ Query was expected to return results (but did not): []
 ```
 
 ```sql
-SELECT x, y FROM t1 WHERE x=2
-
-Expected: ["2","insert"] but got [2,"insert"]
-```
-
-```sql
 INSERT OR REPLACE INTO t1 VALUES(2, 'insert or replace')
 
 Parse error on line 1:
@@ -1558,7 +1423,7 @@ Expecting 'LITERAL', 'BRALITERAL', 'INTO', got 'OR'
 ```sql
 SELECT x, y FROM t1 WHERE x=2
 
-Expected: ["2","insert or replace"] but got [2,"insert"]
+Expected: ["2","insert or replace"] but got ["2","insert"]
 ```
 
 ```sql
@@ -1573,15 +1438,15 @@ Expecting 'EOF', 'COMMA', 'LPAR', 'RPAR', 'END', 'ELSE', 'COLONDASH', 'SEMICOLON
 ```sql
 SELECT x, y FROM t1 WHERE x=2
 
-Expected: ["2","replace"] but got [2,"insert"]
+Expected: ["2","replace"] but got ["2","insert"]
 ```
 
 #### ☓ Ran 14 tests as unidentified DB
 
-* 10 failed
-* 28% was OK
+* 9 failed
+* 35% was OK
 
-Time: 51ms
+Time: 33ms
 
 ---- ---- ---- ---- ---- ---- ----
 ### 12/622 `test/evidence/slt_lang_update.test`
@@ -1600,16 +1465,10 @@ UPDATE t1 SET z='foo'
 No exception thrown
 ```
 
-```sql
-SELECT count(*) FROM t1 WHERE x=3
-
-Expected: ["3"] but got [3]
-```
-
 #### ☓ Ran 27 tests as mssql
 
-* 12 failed
-* 55% was OK
+* 3 failed
+* 88% was OK
 
 _Mimic mysql_
 `setThreshold not implemented`
@@ -1625,16 +1484,10 @@ UPDATE t1 SET z='foo'
 No exception thrown
 ```
 
-```sql
-SELECT count(*) FROM t1 WHERE x=3
-
-Expected: ["3"] but got [3]
-```
-
 #### ☓ Ran 27 tests as mysql
 
-* 12 failed
-* 55% was OK
+* 3 failed
+* 88% was OK
 
 _Mimic oracle_
 `setThreshold not implemented`
@@ -1650,16 +1503,10 @@ UPDATE t1 SET z='foo'
 No exception thrown
 ```
 
-```sql
-SELECT count(*) FROM t1 WHERE x=3
-
-Expected: ["3"] but got [3]
-```
-
 #### ☓ Ran 27 tests as oracle
 
-* 12 failed
-* 55% was OK
+* 3 failed
+* 88% was OK
 
 _Mimic postgresql_
 `setThreshold not implemented`
@@ -1675,16 +1522,10 @@ UPDATE t1 SET z='foo'
 No exception thrown
 ```
 
-```sql
-SELECT count(*) FROM t1 WHERE x=3
-
-Expected: ["3"] but got [3]
-```
-
 #### ☓ Ran 27 tests as postgresql
 
-* 12 failed
-* 55% was OK
+* 3 failed
+* 88% was OK
 
 _Mimic sqlite_
 `setThreshold not implemented`
@@ -1700,16 +1541,10 @@ UPDATE t1 SET z='foo'
 No exception thrown
 ```
 
-```sql
-SELECT count(*) FROM t1 WHERE x=3
-
-Expected: ["3"] but got [3]
-```
-
 #### ☓ Ran 27 tests as sqlite
 
-* 12 failed
-* 55% was OK
+* 3 failed
+* 88% was OK
 
 _Mimic unidentified DB_
 `setThreshold not implemented`
@@ -1725,18 +1560,12 @@ UPDATE t1 SET z='foo'
 No exception thrown
 ```
 
-```sql
-SELECT count(*) FROM t1 WHERE x=3
-
-Expected: ["3"] but got [3]
-```
-
 #### ☓ Ran 27 tests as unidentified DB
 
-* 12 failed
-* 55% was OK
+* 3 failed
+* 88% was OK
 
-Time: 176ms
+Time: 634ms
 
 ---- ---- ---- ---- ---- ---- ----
 ### 13/622 `test/index/between/1/slt_good_0.test`
@@ -1756,12 +1585,6 @@ Query was expected to return results (but did not): []
 ```
 
 ```sql
-SELECT pk FROM tab0 WHERE (col4 BETWEEN 6.51 AND 4.36) AND ((((col4 > 1.61)))) OR (col0 > 5) AND col0 > 9 OR col1 > 4.37 OR (col3 <= 4 AND col3 < 3 AND col0 >= 6) AND col1 = 3.2
-
-Expected: ["0"] but got [0]
-```
-
-```sql
 SELECT pk FROM tab0 WHERE (col4 IN (5.85,5.95,6.30,0.0,1.27) AND (col4 IN (9.41,4.56,2.55,0.83,3.95,6.92) AND (col1 = 6.24)) OR col0 IN (SELECT col3 FROM tab0 WHERE (((((col0 IN (8,1) AND col0 IS NULL AND col1 < 9.21) AND col4 > 8.64 AND (col3 >= 9) OR col0 < 5)))))) AND (col1 < 7.95 OR col0 < 0) AND col3 >= 9 AND col0 < 2 OR col4 BETWEEN 1.13 AND 0.71 AND (col3 > 9) AND (col0 < 3)
 
 context is not defined
@@ -1769,8 +1592,8 @@ context is not defined
 
 #### ☓ Ran 10022 tests as mssql
 
-* 10004 failed
-* 0% was OK
+* 9184 failed
+* 8% was OK
 
 _Mimic mysql_
 `setThreshold not implemented`
@@ -1784,43 +1607,6 @@ Wrong NULL value in NOT NULL column pk
 SELECT pk FROM tab0 WHERE col3 < 6 OR col3 < 1 AND col3 BETWEEN 2 AND 7
 
 Query was expected to return results (but did not): []
-```
-
-```sql
-SELECT pk FROM tab0 WHERE (col4 BETWEEN 6.51 AND 4.36) AND ((((col4 > 1.61)))) OR (col0 > 5) AND col0 > 9 OR col1 > 4.37 OR (col3 <= 4 AND col3 < 3 AND col0 >= 6) AND col1 = 3.2
-
-Expected: ["0"] but got [0]
-```
-
-```sql
-SELECT pk FROM tab0 WHERE (col4 IN (5.85,5.95,6.30,0.0,1.27) AND (col4 IN (9.41,4.56,2.55,0.83,3.95,6.92) AND (col1 = 6.24)) OR col0 IN (SELECT col3 FROM tab0 WHERE (((((col0 IN (8,1) AND col0 IS NULL AND col1 < 9.21) AND col4 > 8.64 AND (col3 >= 9) OR col0 < 5)))))) AND (col1 < 7.95 OR col0 < 0) AND col3 >= 9 AND col0 < 2 OR col4 BETWEEN 1.13 AND 0.71 AND (col3 > 9) AND (col0 < 3)
-
-context is not defined
-```
-
-#### ☓ Ran 10022 tests as mysql
-
-* 10004 failed
-* 0% was OK
-
-_Mimic oracle_
-`setThreshold not implemented`
-```sql
-INSERT INTO tab1 SELECT * FROM tab0
-
-Wrong NULL value in NOT NULL column pk
-```
-
-```sql
-SELECT pk FROM tab0 WHERE col3 < 6 OR col3 < 1 AND col3 BETWEEN 2 AND 7
-
-Query was expected to return results (but did not): []
-```
-
-```sql
-SELECT pk FROM tab0 WHERE (col4 BETWEEN 6.51 AND 4.36) AND ((((col4 > 1.61)))) OR (col0 > 5) AND col0 > 9 OR col1 > 4.37 OR (col3 <= 4 AND col3 < 3 AND col0 >= 6) AND col1 = 3.2
-
-Expected: ["0"] but got [0]
 ```
 
 ```sql
